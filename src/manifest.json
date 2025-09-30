@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Google OAuth (launchWebAuthFlow)",
+  "version": "0.1.2",
+  "description": "Sign in with Google using launchWebAuthFlow (PKCE), independent of Chrome profile.",
+  "action": {
+    "default_title": "Google OAuth",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "identity",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://accounts.google.com/*",
+    "https://oauth2.googleapis.com/*",
+    "https://openidconnect.googleapis.com/*"
+  ],
+  "icons": {},
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAi7Bgiyfw1ENMMddABrZdFdPFa7LkI4LR4TL8iATeHn2JQhsbhw5I320il/AqJ0BXzrxqUaL4zo1ERUvopSP7V3M7/SVj18RUsEt1/dZnCEeGjnQ45tTqTIhG5NQ1lqh4jN7cTlm69iSPKKj3epubjSXgdTA/5k7VP+cyTNVremxEHQGrPMV+SJuY4kF6gFGqRiBmOXoXenoQsHWybbf9KHlwyng95u7Rn73jHFbpK8WZCRdGFGg3nJjXJ5xCYuXf9BMSCvpn9/gs4fqKTWe/Y5drS8it79nMMh/+zlLlOIvME1AhywB/Wi5le0rSDCNg0WG52ca5JkErpuyCcFM+cwIDAQAB"
+}
+

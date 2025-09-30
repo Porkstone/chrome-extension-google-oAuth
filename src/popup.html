@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Google OAuth</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 12px; min-width: 280px; }
+      button { cursor: pointer; padding: 8px 12px; border-radius: 6px; border: 1px solid #dadce0; background: #fff; }
+      button.primary { background: #1a73e8; color: #fff; border-color: #1a73e8; }
+      .row { display: flex; gap: 8px; align-items: center; }
+      .profile { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+      .profile img { width: 40px; height: 40px; border-radius: 50%; }
+      .muted { color: #5f6368; font-size: 12px; }
+      .error { color: #c5221f; }
+      .hidden { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="signedOut">
+      <div class="row" style="justify-content: space-between;">
+        <div>
+          <div><strong>Google OAuth</strong></div>
+          <div class="muted">Sign in using a different Google account</div>
+        </div>
+      </div>
+      <div style="margin-top: 12px;">
+        <button id="signInBtn" class="primary">Sign in with Google</button>
+      </div>
+      <div id="error" class="error hidden"></div>
+    </div>
+
+    <div id="signedIn" class="hidden">
+      <div class="profile">
+        <img id="avatar" alt="avatar" />
+        <div>
+          <div id="name"></div>
+          <div id="email" class="muted"></div>
+        </div>
+      </div>
+      <div style="margin-top: 12px; display: flex; gap: 8px;">
+        <button id="refreshBtn">Refresh profile</button>
+        <button id="signOutBtn">Sign out</button>
+      </div>
+      <div id="errorIn" class="error hidden"></div>
+    </div>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+  </html>
+
+
+

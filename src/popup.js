@@ -82,6 +82,25 @@ document.getElementById("refreshBtn")?.addEventListener("click", async () => {
   }
 });
 
+document.getElementById("testCookieBtn")?.addEventListener("click", () => {
+  const msgEl = document.getElementById("cookieMsg");
+  if (msgEl) msgEl.textContent = "";
+  chrome.cookies.set({
+    url: "https://cheerful-hawk-342.convex.app/",
+    name: "session-test",
+    value: "test",
+    path: "/",
+    secure: true,
+    sameSite: "no_restriction"
+  }, cookie => {
+    if (chrome.runtime.lastError) {
+      if (msgEl) msgEl.textContent = `Failed to set cookie: ${chrome.runtime.lastError.message}`;
+      return;
+    }
+    if (msgEl) msgEl.textContent = "Cookie set for cheerful-hawk-342.convex.app";
+  });
+});
+
 updateUI().catch(() => {});
 
 

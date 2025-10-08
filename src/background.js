@@ -98,7 +98,7 @@ function buildAuthUrl(params) {
     scope: params.scopes.join(" "),
     access_type: "offline",
     include_granted_scopes: "true",
-    prompt: "consent",
+    //prompt: "consent",
     code_challenge: params.codeChallenge,
     code_challenge_method: "S256"
   });
@@ -109,7 +109,7 @@ function buildAuthUrl(params) {
     clientId: `${params.clientId.slice(0, 8)}...`,
     redirectUri: params.redirectUri,
     scopes: params.scopes,
-    prompt: "consent"
+   // prompt: "consent"
   });
   return url;
 }
